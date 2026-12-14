@@ -2,7 +2,7 @@
 #### WindData & TerrainData data preparation for Devine Input             ####
 #### generates an input feature netcdf to be included in Devine           #### 
 #### author: Nora Helbig                                                  ####
-#### last modified: 4 Feb 2026                                            ####
+#### last modified: 13 Dec 2026                                           ####
 ##############################################################################
 
 
@@ -366,6 +366,9 @@ xr_dem_csc_resampled = xr_dem_csc_resampled.to_dataset(name="dem_csc")
 
 ## Compute RelDEM
 xr_terrain_fsc_data['reldem_fsc'] = (xr_terrain_fsc_data['dem_fsc'] - xr_dem_csc_resampled['dem_csc'])
+
+## Scale reldem with target grid cells size for DEVINE application
+xr_terrain_fsc_data['reldem_fsc'] = (xr_terrain_fsc_data['reldem_fsc'] * 30 / cellsize_fsc) 
 
 del xr_dem_csc, xr_dem_csc_resampled
 

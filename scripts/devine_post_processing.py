@@ -3,7 +3,7 @@
 #### coarse wind * devine wind / 3                                                ####
 #### writes postprocessed output in devine model output folder *_postprocessed.nc ####            
 #### author: Nora Helbig                                                          ####
-#### last modified: 8 Jan 2026                                                    ####
+#### last modified: 13 Dec 2026                                                   ####
 ######################################################################################
 
 
@@ -125,6 +125,14 @@ gc.collect()
 
 for var in xr_devine_fsc_data.data_vars:
     xr_devine_fsc_data[var].data = (xr_devine_fsc_data[var].data / 3) * xr_meteo_fsc_data['wsp'].data
+
+#********************
+
+## DEVINE should not be applied to nearly flat terrain (local slope angle < 1°) for which it    ## 
+## hasn't been trained (see Helbig et al., 2026 for more details)                               ##
+## We suggest replacing DEVINE by the low-resolution driving wind where the slope angle is < 1° ##
+
+#********************
 
 ## Free Resources Periodically
 gc.collect()
